@@ -1,0 +1,11 @@
+{
+  "name": "opc-project-share",
+  "version": "0.3.0",
+  "description": "协作项目的入口图标：打开本机的协作项目程序（apps/project-collab）。原来的项目分享已并入那里。",
+  "type": "module",
+  "license": "MIT",
+  "private": true,
+  "main": "./dist/index.js",
+  "keywords": ["penguin-plugin"],
+  "files": ["dist", "icon.svg", "ifaces.json", "README.md"]
+}

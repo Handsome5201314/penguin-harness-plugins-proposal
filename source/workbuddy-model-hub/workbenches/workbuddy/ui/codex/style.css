@@ -1,0 +1,349 @@
+/*
+ * Codex 订阅页面专用样式。所有类名都以 cx- 开头，不会碰到外壳和 WorkBuddy 的 wb- 样式；
+ * 颜色、圆角和间距沿用 ../style.css 里的 --wb-* 变量。
+ */
+
+/* ------------------------------------------------------------------ models */
+
+.cx-model-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cx-model-row {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid var(--wb-line);
+  border-radius: var(--wb-radius);
+  background: var(--wb-surface);
+}
+
+.cx-model-main {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.cx-model-title {
+  display: flex;
+  align-items: center;
+  gap: 4px 8px;
+  flex-wrap: wrap;
+}
+
+.cx-model-name {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.cx-model-id {
+  color: var(--wb-fg-subtle);
+  overflow-wrap: anywhere;
+}
+
+.cx-model-desc {
+  color: var(--wb-fg-muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.cx-model-meta {
+  display: flex;
+  align-items: center;
+  gap: 4px 14px;
+  flex-wrap: wrap;
+  color: var(--wb-fg-muted);
+  font-size: 11.5px;
+}
+
+.cx-model-meta > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.cx-efforts {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.cx-effort {
+  padding: 1px 7px;
+  border: 1px solid var(--wb-line-soft);
+  border-radius: 999px;
+  background: var(--wb-surface-muted);
+  color: var(--wb-fg-muted);
+  font-family: var(--wb-mono);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.cx-effort[data-default="true"] {
+  border-color: var(--wb-accent);
+  background: var(--wb-surface);
+  color: var(--wb-accent);
+  font-weight: 600;
+}
+
+/* ------------------------------------------------------------------ quota */
+
+.cx-quota-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border: 1px solid var(--wb-line);
+  border-radius: var(--wb-radius);
+  background: var(--wb-surface);
+}
+
+.cx-quota-card[data-tone="ok"] .cx-gauge {
+  color: var(--wb-good);
+}
+
+.cx-quota-card[data-tone="warn"] .cx-gauge {
+  color: var(--wb-warn);
+}
+
+.cx-quota-card[data-tone="danger"] .cx-gauge {
+  color: var(--wb-danger);
+}
+
+.cx-quota-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.cx-quota-title {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.cx-quota-window {
+  color: var(--wb-fg-muted);
+  font-size: 11.5px;
+}
+
+.cx-quota-value {
+  font-family: var(--wb-mono);
+  font-size: 26px;
+  font-weight: 600;
+}
+
+.cx-quota-body {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.cx-gauge {
+  flex: none;
+  width: 92px;
+  height: 92px;
+}
+
+.cx-gauge-text {
+  fill: var(--wb-fg);
+  font-family: var(--wb-mono);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.cx-quota-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 18px;
+  flex: 1;
+  min-width: 180px;
+  margin: 0;
+}
+
+.cx-quota-facts dt {
+  color: var(--wb-fg-muted);
+  font-size: 11px;
+}
+
+.cx-quota-facts dd {
+  margin: 0;
+  font-size: 12.5px;
+}
+
+.cx-plan-code {
+  color: var(--wb-fg-muted);
+}
+
+.cx-note {
+  padding: 14px 16px;
+  border: 1px solid var(--wb-line);
+  border-radius: var(--wb-radius);
+  background: var(--wb-surface);
+}
+
+.cx-note-title {
+  margin-bottom: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.cx-note-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 0;
+  padding-left: 18px;
+  color: var(--wb-fg-muted);
+  font-size: 12px;
+}
+
+/* ------------------------------------------------------------------ channel + stats */
+
+.cx-channel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid var(--wb-line);
+  border-radius: var(--wb-radius);
+  background: var(--wb-surface);
+}
+
+.cx-nodes {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cx-node {
+  position: relative;
+  display: grid;
+  grid-template-columns: 12px auto minmax(0, 1fr);
+  column-gap: 8px;
+  row-gap: 1px;
+  align-items: center;
+  padding: 10px 12px;
+  border: 1px solid var(--wb-line);
+  border-radius: var(--wb-radius-sm);
+  background: var(--wb-inset);
+}
+
+/* 两段之间的连线，颜色跟着上一段走 */
+.cx-node:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 2px;
+  height: 18px;
+  background: var(--wb-line);
+}
+
+.cx-node[data-tone="ok"] {
+  border-color: var(--wb-good);
+  background: var(--wb-surface);
+}
+
+.cx-node[data-tone="ok"]:not(:last-child)::after {
+  background: var(--wb-good);
+}
+
+.cx-node[data-tone="warn"] {
+  border-color: var(--wb-warn);
+}
+
+.cx-node[data-tone="danger"] {
+  border-color: var(--wb-danger);
+}
+
+.cx-node-dot {
+  grid-row: 1 / span 2;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--wb-fg-subtle);
+}
+
+.cx-node[data-tone="ok"] .cx-node-dot {
+  background: var(--wb-good);
+}
+
+.cx-node[data-tone="warn"] .cx-node-dot {
+  background: var(--wb-warn);
+}
+
+.cx-node[data-tone="danger"] .cx-node-dot {
+  background: var(--wb-danger);
+}
+
+.cx-node-key {
+  color: var(--wb-fg-subtle);
+  font-family: var(--wb-mono);
+  font-size: 10px;
+}
+
+.cx-node-title {
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.cx-node-sub {
+  grid-column: 2 / span 2;
+  color: var(--wb-fg-muted);
+  font-size: 11.5px;
+  overflow-wrap: anywhere;
+}
+
+.cx-channel-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+  flex-wrap: wrap;
+  color: var(--wb-fg-muted);
+  font-size: 11px;
+}
+
+.cx-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.cx-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px;
+  border: 1px solid var(--wb-line);
+  border-radius: var(--wb-radius);
+  background: var(--wb-surface);
+  text-align: center;
+}
+
+.cx-stat-value {
+  font-family: var(--wb-mono);
+  font-size: 20px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.cx-stat-label {
+  color: var(--wb-fg-muted);
+  font-size: 11px;
+}

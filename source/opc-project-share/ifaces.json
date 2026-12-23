@@ -1,0 +1,86 @@
+{
+ "hash": "811e2bb36393307d1729d476830801692adec9f8eac102e889f3d8820bbfafbe",
+ "ifaces": {
+  "opc-project-share#ProjectSharePlugin": {
+   "name": "ProjectSharePlugin",
+   "methods": {},
+   "slots": {}
+  }
+ },
+ "types": {},
+ "modules": {
+  "ProjectShareModule": {
+   "name": "ProjectShareModule",
+   "kind": "module",
+   "requires": {},
+   "provides": {},
+   "contributes": {
+    "HttpModule.routes": [
+     {
+      "id": "OpcProjectShare.routes",
+      "prefix": "/api/project-share",
+      "auth": "user",
+      "order": 287
+     }
+    ],
+    "WebModule.pages": [
+     {
+      "id": "opc-project-share.page",
+      "key": "project-share",
+      "path": "/project-share",
+      "title": "Shared Projects",
+      "titleZh": "协作项目",
+      "nav": "none",
+      "admin": true,
+      "icon": "share-2",
+      "app": {
+       "order": 60
+      },
+      "renderer": {
+       "iframe": {
+        "src": "/api/project-share/ui/index.html",
+        "namespace": "project-share"
+       }
+      }
+     }
+    ],
+    "SystemAppModule.apps": [
+     {
+      "id": "opc-project-share.app",
+      "app": "project-share"
+     }
+    ]
+   },
+   "children": []
+  },
+  "ProjectSharePlugin": {
+   "name": "ProjectSharePlugin",
+   "kind": "component",
+   "requires": {},
+   "provides": {
+    "ProjectSharePlugin": "opc-project-share#ProjectSharePlugin"
+   },
+   "contributes": {
+    "PluginLibraryModule.cards": [
+     {
+      "id": "opc-project-share.card",
+      "title": "Shared Projects",
+      "titleZh": "协作项目",
+      "shortDescription": "Work on a project with people outside and their own AI, or send them one read-only link.",
+      "shortDescriptionZh": "和外面的人、各自的 AI 一起做项目，也能把文件做成只读链接发出去。",
+      "category": "productivity",
+      "icon": "icon.svg"
+     }
+    ]
+   },
+   "children": []
+  }
+ },
+ "plugin": {
+  "modules": [
+   "ProjectSharePlugin",
+   "ProjectShareModule"
+  ],
+  "replaces": []
+ }
+}

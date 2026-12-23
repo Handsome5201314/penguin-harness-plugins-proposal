@@ -1,0 +1,16 @@
+{
+  "name": "workbuddy-model-hub",
+  "version": "0.1.0",
+  "description": "WorkBuddy Model Hub / WorkBuddy 模型接入：公司级原生服务端模块与工作台，参考 dsh-connect-workbuddy 的账号池、积分倍率、图片输入开关与手动签到能力重写。",
+  "type": "module",
+  "license": "MIT",
+  "private": true,
+  "files": [
+    "icon.svg",
+    "src",
+    "workbenches",
+    "ifaces.json",
+    "docs",
+    "README.md"
+  ]
+}

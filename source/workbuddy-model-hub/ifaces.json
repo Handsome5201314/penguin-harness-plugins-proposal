@@ -1,0 +1,48 @@
+{
+ "hash": "fec44a111a852051536d0bce36c3a5cf1662cf1f69f3b3a53b4c8f9bb80f5e9d",
+ "ifaces": {
+  "workbuddy-model-hub#WorkbuddyModelHubPlugin": {
+   "name": "WorkbuddyModelHubPlugin",
+   "methods": {},
+   "slots": {}
+  }
+ },
+ "types": {},
+ "modules": {
+  "WorkbuddyModelHubPlugin": {
+   "name": "WorkbuddyModelHubPlugin",
+   "kind": "component",
+   "requires": {},
+   "provides": {
+    "WorkbuddyModelHubPlugin": "workbuddy-model-hub#WorkbuddyModelHubPlugin"
+   },
+   "contributes": {
+    "PluginLibraryModule.cards": [
+     {
+      "id": "workbuddy-model-hub.card",
+      "title": "WorkBuddy Model Hub",
+      "titleZh": "WorkBuddy 模型接入",
+      "shortDescription": "Company-level native module for a local WorkBuddy account pool: CN / international editions, per-model credit multipliers, image-input switches and manual daily check-in.",
+      "shortDescriptionZh": "公司级原生服务端模块：WorkBuddy 国内版/国际版账号池、逐模型积分倍率与图片输入开关、失败自动换号与手动每日签到。",
+      "category": "productivity",
+      "icon": "icon.svg"
+     }
+    ],
+    "PluginLibraryModule.workbenches": [
+     {
+      "id": "workbuddy-model-hub.workbuddy",
+      "name": "workbuddy",
+      "path": "workbenches/workbuddy"
+     }
+    ]
+   },
+   "children": []
+  }
+ },
+ "plugin": {
+  "modules": [
+   "WorkbuddyModelHubPlugin"
+  ],
+  "replaces": []
+ }
+}

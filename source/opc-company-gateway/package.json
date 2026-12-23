@@ -1,0 +1,16 @@
+{
+  "name": "agent-gateway",
+  "version": "3.11.0",
+  "description": "Agent Gateway: register external agents (WorkBuddy, Codex, Claude Code, ...), hand them native PenguinHarness tickets and collect results.",
+  "type": "module",
+  "license": "MIT",
+  "private": true,
+  "files": [
+    "icon.svg",
+    "workbenches",
+    "ifaces.json",
+    "onboarding",
+    "docs",
+    "README.md"
+  ]
+}

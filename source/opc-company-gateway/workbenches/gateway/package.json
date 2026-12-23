@@ -1,0 +1,43 @@
+{
+  "name": "agent-gateway-workbench",
+  "version": "3.4.0",
+  "type": "module",
+  "penguin": {
+    "version": "2026.12.22.1",
+    "appCenter": {
+      "title": "Agent Gateway",
+      "titleZh": "公司总控台",
+      "icon": "ui/icon.svg",
+      "tab": "main"
+    },
+    "modules": [
+      {
+        "name": "Workbench",
+        "requires": {
+          "host": {
+            "iface": "@prismshadow/penguin-server#WorkbenchHost",
+            "from": "Host"
+          }
+        },
+        "provides": {
+          "main": "@prismshadow/penguin-server#WorkbenchMain"
+        },
+        "contributes": {
+          "WebModule.sessionTabs": [
+            {
+              "id": "agent-gateway.main",
+              "key": "main",
+              "title": "Agent Gateway",
+              "titleZh": "公司总控台",
+              "renderer": {
+                "iframe": {
+                  "src": "ui/index.html"
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

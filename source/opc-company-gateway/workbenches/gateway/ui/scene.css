@@ -1,0 +1,94 @@
+/* The office picture and the showcase window. Also served to strangers with the public page, so nothing else belongs here. */
+.of-scene{position:relative;min-width:680px;aspect-ratio:1.5;background:url(./hq.png) center/cover;transition:filter .4s}
+.of-scene[data-stale=true]{filter:grayscale(.85) brightness(.9)}
+.of-person,.of-plate{position:absolute;padding:0;border:0;background:none;font:inherit;cursor:pointer;transform:translate(-50%,-100%)}
+.of-person{width:5.6%;filter:drop-shadow(0 3px 1px #311a1a50)}
+.of-body{display:block;position:relative}.of-body svg{display:block;width:100%;overflow:visible}.of-body[data-left=true]{transform:scaleX(-1)}
+.of-person[data-state=silent] .of-body{opacity:.5}
+.of-person:before{content:"";position:absolute;bottom:-4%;left:0;width:100%;height:14%;border-radius:100%;background:#29111566}
+.of-tag{position:absolute;bottom:calc(100% + 3px);left:50%;transform:translateX(calc(-50% + var(--shift,0px)));display:flex;align-items:center;gap:4px;white-space:nowrap;font-size:clamp(11px,1.3cqw,16px);line-height:1.65;font-weight:600;color:#fff;background:#17181fd1;border-radius:99px;padding:0 .7em;box-shadow:0 2px 8px #0000004d}
+.of-tag i{width:.5em;height:.5em;border-radius:50%;background:#a1a1a6;flex:none}
+.of-person[data-state=working] .of-tag i{background:#30d158}
+.of-person[data-state=waiting] .of-tag{background:#ff9f0a;color:#231400}
+.of-person[data-state=waiting] .of-tag i{background:#231400}
+.of-person[data-state=blocked] .of-tag{background:#d92d20}
+.of-person[data-state=blocked] .of-tag i{background:#fff}
+.of-person[data-state=silent] .of-tag{color:#d1d1d6}
+.of-tag em{font-style:normal;font-size:.88em;background:#ff9f0a;color:#231400;border-radius:99px;padding:0 .55em;margin-right:-.35em}
+.of-plate{font-size:clamp(10.5px,1.12cqw,14px);line-height:1.65;color:#ffffffd9;background:#17181f8f;border-radius:99px;padding:0 .75em;white-space:nowrap}
+.of-person:focus-visible,.of-plate:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:6px}
+.of-person[aria-pressed=true]:before{box-shadow:0 0 0 3px #fff,0 0 0 6px #0a84ff}
+.of-plate[aria-pressed=true]{background:#0071e3}
+.of-person{font-size:clamp(11px,1.3cqw,16px)}
+.of-person.is-lifted .of-tag{bottom:calc(100% + 1.5em + 9px)}.of-person.is-lifted .of-lamp{bottom:calc(100% + 3em + 15px)}
+.of-person:hover,.of-person[aria-pressed=true]{z-index:120!important}
+.of-lamp{position:absolute;left:50%;bottom:calc(100% + 1.5em + 8px);width:16px;height:11px;margin-left:-8px;border-radius:7px 7px 2px 2px;background:#ff4b3e;box-shadow:0 0 12px 5px #ff4b3e99;animation:ofLamp 1.4s ease-in-out infinite}
+@keyframes ofLamp{50%{opacity:.35;box-shadow:0 0 3px 1px #ff4b3e66}}
+/* Everything below moves in few steps, like the drawing. --late keeps neighbours out of step. */
+.of-person.is-moving .foot{animation:ofStep .36s steps(1) infinite}.of-person.is-moving .foot:last-of-type,.of-person.is-moving .foot+.foot{animation-delay:-.18s}
+.of-person.is-moving .of-body svg{animation:ofBob .36s steps(1) infinite}
+.of-body .lid{opacity:0;animation:ofBlink 4.6s steps(1) var(--late) infinite}
+.of-body .hand{animation:ofTap .5s steps(1) infinite}.of-body .hand+.hand{animation-delay:-.25s}
+.of-body .wave{animation:ofBob .7s steps(1) infinite}
+.of-person[data-pose=stuck] .of-body{animation:ofShake 2.4s steps(1) infinite}.of-body .sweat{animation:ofDrip 1.6s steps(4) infinite}
+.of-person[data-pose=cheer] .of-body{animation:ofJump .6s steps(4) infinite}
+.of-body .cup{animation:ofSip 7s steps(1) var(--late) infinite}.of-body .steam{animation:ofDrip 2s steps(4) infinite reverse}
+.of-person[data-pose=cup] .of-body>svg,.of-person[data-pose=stand]:not(.is-moving) .of-body>svg{transform-origin:50% 100%;animation:ofBreathe 3.2s steps(1) var(--late) infinite}
+/* At the desk the figure sits with its back to us and now and then looks round. */
+.of-glance{position:absolute;inset:0;opacity:0;animation:ofGlance 11s steps(1) var(--late) infinite;clip-path:inset(0 0 42% 0)}
+.of-person:hover .of-glance,.of-person[aria-pressed=true] .of-glance{opacity:1;animation:none}
+.of-tag u{display:inline-flex;gap:2px;text-decoration:none}.of-tag u s{width:3px;height:3px;border-radius:50%;background:#30d158;animation:ofDot 1.2s steps(1) infinite}.of-tag u s:nth-child(2){animation-delay:.2s}.of-tag u s:nth-child(3){animation-delay:.4s}
+.of-say{position:absolute;left:0;top:0;z-index:2;box-sizing:border-box;width:max-content;max-width:15em;padding:.55em .85em;border-radius:1.05em;background:#fffffff5;color:#1d1d1f;box-shadow:0 6px 24px #00000059;font-size:clamp(11px,1.22cqw,15.5px);line-height:1.42;font-weight:550;text-align:left;pointer-events:none;opacity:0;visibility:hidden;transform:translateY(6px) scale(.96);transform-origin:var(--tip,50%) 100%;transition:opacity .3s,transform .45s cubic-bezier(.32,.72,0,1)}
+.of-say[data-shown=true]{opacity:1;visibility:visible;transform:none}
+.of-say>span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.of-say>i{position:absolute;top:calc(100% - 1px);left:var(--tip,50%);width:13px;height:7px;margin-left:-6.5px;background:#fffffff5;clip-path:polygon(0 0,100% 0,50% 100%)}
+.of-say[data-kind=ask],.of-say[data-kind=ask]>i{background:#fff4dc}.of-say[data-kind=stuck],.of-say[data-kind=stuck]>i{background:#ffe5e2}.of-say[data-kind=good],.of-say[data-kind=good]>i{background:#dff8e6}
+@keyframes ofStep{50%{transform:translateY(-1.6px)}}
+@keyframes ofBob{50%{transform:translateY(-1px)}}
+@keyframes ofTap{50%{transform:translateY(1px)}}
+@keyframes ofBlink{0%{opacity:1}4%{opacity:0}}
+@keyframes ofShake{70%{transform:translateX(-3%)}78%{transform:translateX(3%)}86%{transform:translateX(-3%)}94%{transform:none}}
+@keyframes ofDrip{from{transform:none;opacity:1}to{transform:translateY(3px);opacity:0}}
+@keyframes ofJump{40%{transform:translateY(-9%)}80%{transform:none}}
+@keyframes ofSip{70%{transform:translate(-3px,-3px)}82%{transform:none}}
+@keyframes ofBreathe{50%{transform:scaleY(.985)}}
+@keyframes ofGlance{84%{opacity:1}97%{opacity:0}}
+@keyframes ofDot{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){.of-scene *{animation:none!important;transition:none!important}}
+
+/* ---- the showcase window: one fixed look for projectors, whatever the theme. Sizes follow the window's height. */
+.show{font-family:"Segoe UI","Microsoft YaHei UI","PingFang SC",system-ui,sans-serif;--u:calc(min(100vw,100vh * 1.7778) / 100);position:fixed;inset:0;box-sizing:border-box;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:calc(var(--u) * 1.1) calc(var(--u) * 1.6);padding:calc(var(--u) * 1.3) calc(var(--u) * 1.8) calc(var(--u) * 1.8);background:#141b2b;color:#f2efe6;font-size:max(12px,calc(var(--u) * 1.05));overflow:hidden}
+.show[data-still=true]{cursor:none}
+.show header{grid-column:1/-1;display:flex;align-items:baseline;gap:.9em}
+.show h1{margin:0;font-size:2em;font-weight:750;letter-spacing:.01em}.show header p{margin:0;font-size:1.25em;color:#aeb7cb}
+.show-live{color:#7fe0ae}.show-live:before{content:"";display:inline-block;width:.55em;height:.55em;border-radius:50%;background:currentColor;margin-right:.45em}
+.show-live[data-off=true]{color:#aeb7cb}
+.show header time{margin-left:auto;font-size:1.7em;font-weight:650;font-variant-numeric:tabular-nums}
+.show header button{order:1;font:inherit;color:#f2efe6;background:#ffffff14;border:1px solid #ffffff40;border-radius:.6em;padding:.3em .9em;cursor:pointer;transition:opacity .4s}
+.show[data-still=true] header button:not(:focus-visible){opacity:0}
+.show-stage{width:min(calc(100vw - var(--u) * 28),calc((100vh - var(--u) * 7.6) * 1.5));container-type:inline-size;align-self:start}
+.show .of-scene{min-width:0;border-radius:calc(var(--u) * .7);overflow:hidden;filter:none}
+.show .of-person{cursor:inherit;font-size:max(10px,1.45cqw)}.show .of-tag{font-size:max(10px,1.45cqw)}.show .of-say{font-size:max(10px,1.32cqw)}
+.show aside{min-width:0;display:flex;flex-direction:column;gap:calc(var(--u) * 1.5);overflow:hidden}
+.show dl{margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:.6em}
+.show dl div{display:flex;flex-direction:column-reverse}.show dt{color:#aeb7cb}.show dd{margin:0;font-size:3.1em;line-height:1.1;font-weight:750;font-variant-numeric:tabular-nums}
+.show ul,.show ol{list-style:none;margin:0;padding:0}
+.show-team{flex:0 1 auto;min-height:0;overflow:hidden}.show section{flex:none}
+.show-team li{display:grid;grid-template-columns:2em auto minmax(0,1fr);gap:.8em;align-items:center;padding:.26em 0;border-top:1px solid #ffffff1c}
+.show-team i{display:block;width:2em;height:2.2em;overflow:hidden}.show-team svg{display:block;width:100%}
+.show header>*{white-space:nowrap}
+.show-team span{text-align:right;color:#aeb7cb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.show-team [data-state=working] span{color:#7fe0ae}.show-team [data-state=waiting] span{color:#ffd35c}
+.show h2{margin:0 0 .4em;font-size:1em;font-weight:650;color:#aeb7cb}
+.show ol li{padding:.25em 0}.show ol time{color:#aeb7cb;margin-right:.8em;font-variant-numeric:tabular-nums}
+@media(max-aspect-ratio:1/1){.show{--u:calc(100vw / 62);grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;align-content:start;overflow:hidden auto}.show-stage{width:100%}.show aside,.show-team{overflow:visible}}
+/* Phones. A name without room shrinks to its dot (scene.tsx, label); the list below has every name. */
+.of-tag[data-short=true]{font-size:0;gap:0;padding:2px;border-radius:50%}.of-tag[data-short=true] i{width:8px;height:8px}.of-tag[data-short=true]>:not(i){display:none}
+@container(max-width:619px){.of-scene .of-person{width:7%}.of-scene .of-tag{padding:0 6px}}
+@media(max-width:560px),(max-height:480px){.show header button{display:none}}
+@media(max-width:560px){
+  .show{padding:14px 12px 20px;gap:12px}
+  .show header{gap:8px}.show h1{font-size:min(2em,5.6vw)}.show header p{font-size:min(1.25em,3.7vw)}.show header time{font-size:min(1.7em,5vw)}
+  .show aside{gap:16px}.show-team li{font-size:14px}
+}
+@media(max-height:480px) and (min-aspect-ratio:1/1){.show aside{overflow:hidden auto;padding-right:10px;scrollbar-width:thin;scrollbar-color:#ffffff40 transparent}.show-team{overflow:visible;flex:none}}

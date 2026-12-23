@@ -1,0 +1,41 @@
+{
+  "name": "workbuddy-model-hub-workbench",
+  "version": "0.1.0",
+  "type": "module",
+  "penguin": {
+    "version": "2026.12.23.2",
+    "appCenter": {
+      "show": true,
+      "title": "Model Access",
+      "titleZh": "模型接入",
+      "icon": "ui/icon.svg",
+      "colorIcon": "ui/icon-color.svg",
+      "tab": "main"
+    },
+    "modules": [
+      {
+        "name": "Workbench",
+        "requires": {
+          "host": {
+            "iface": "@prismshadow/penguin-server#WorkbenchHost",
+            "from": "Host"
+          }
+        },
+        "provides": {
+          "main": "@prismshadow/penguin-server#WorkbenchMain"
+        },
+        "contributes": {
+          "WebModule.sessionTabs": [
+            {
+              "id": "workbuddy-model-hub.main",
+              "key": "main",
+              "title": "Model Access",
+              "titleZh": "模型接入",
+              "renderer": { "iframe": { "src": "ui/index.html" } }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

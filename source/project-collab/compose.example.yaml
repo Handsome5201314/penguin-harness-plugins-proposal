@@ -1,0 +1,32 @@
+name: project-collab
+# 协作项目：多人项目，成员可以接入自己的 AI。启停和公网开关用 manage.ps1。
+services:
+  collab:
+    image: project-collab:0.4.0
+    build: ./image
+    container_name: project-collab
+    restart: unless-stopped
+    environment:
+      COLLAB_PROJECTS_SHOWN: "C:\\CollabProjects"
+      COLLAB_FRAME: "http://localhost:7368 http://127.0.0.1:7368"      # 只在本机打开时，允许嵌进应用中心
+      COLLAB_SITE: "${COLLAB_SITE:-}"      # 公网网址，空着就只在本机。由 manage.ps1 on / off 写进 public.env
+    ports: ["127.0.0.1:18792:8792"]      # 只在本机，不要改成 0.0.0.0
+    volumes: ["collab-data:/data", "C:/CollabProjects:/projects", "C:/ProjectCollabBackup:/backup"]
+    read_only: true
+    tmpfs: ["/tmp:size=16m"]
+    mem_limit: 512m
+    cpus: 1
+    pids_limit: 128
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    logging:
+      driver: json-file
+      options: {max-size: "5m", max-file: "2"}
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8792/healthz', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 4
+      start_period: 15s
+volumes:
+  collab-data:

@@ -1,0 +1,48 @@
+{
+ "hash": "e1eec2776b55c6a57b966c0a8f279a508cb8a1c5254cf135e880336ac60a836e",
+ "ifaces": {
+  "agent-gateway#AgentGatewayPlugin": {
+   "name": "AgentGatewayPlugin",
+   "methods": {},
+   "slots": {}
+  }
+ },
+ "types": {},
+ "modules": {
+  "AgentGatewayPlugin": {
+   "name": "AgentGatewayPlugin",
+   "kind": "component",
+   "requires": {},
+   "provides": {
+    "AgentGatewayPlugin": "agent-gateway#AgentGatewayPlugin"
+   },
+   "contributes": {
+    "PluginLibraryModule.cards": [
+     {
+      "id": "agent-gateway.card",
+      "title": "Agent Gateway",
+      "titleZh": "公司总控台",
+      "shortDescription": "Bring your own agent: register external executors, give them native tickets, collect and review results.",
+      "shortDescriptionZh": "外部智能体统一接入：注册执行器、分发原生工单、回收成果并验收返工。",
+      "category": "productivity",
+      "icon": "icon.svg"
+     }
+    ],
+    "PluginLibraryModule.workbenches": [
+     {
+      "id": "agent-gateway.gateway",
+      "name": "gateway",
+      "path": "workbenches/gateway"
+     }
+    ]
+   },
+   "children": []
+  }
+ },
+ "plugin": {
+  "modules": [
+   "AgentGatewayPlugin"
+  ],
+  "replaces": []
+ }
+}
