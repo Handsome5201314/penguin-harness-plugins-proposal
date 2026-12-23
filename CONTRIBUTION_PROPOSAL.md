@@ -2,6 +2,8 @@
 
 **A plugin contribution proposal for PenguinHarness**
 
+Public review package: **<https://github.com/Handsome5201314/penguin-harness-plugins-proposal>**
+
 ## About the author
 
 I'm **Shuaishuai Li** (李帅帅 / Alan Li), a pediatric resident physician at a tertiary hospital in

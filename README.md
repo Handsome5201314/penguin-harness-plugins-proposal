@@ -7,6 +7,7 @@ join a company.
 
 - **Prepared by:** Shuaishuai Li (李帅帅 / Alan Li) — GitHub [Handsome5201314](https://github.com/Handsome5201314), personal site <https://xiaozhiserver.cloud/>
 - **Date:** 2026-12-23
+- **Public copy:** <https://github.com/Handsome5201314/penguin-harness-plugins-proposal>
 - **Read first:** [`CONTRIBUTION_PROPOSAL.md`](CONTRIBUTION_PROPOSAL.md)
 
 ## Contents
